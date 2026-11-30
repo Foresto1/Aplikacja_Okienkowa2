@@ -7,9 +7,15 @@ namespace Tydzien_1_Konsola
     internal class Produkt
     {
         //String Nadaje sie do tworzenia Nazw
-        string nazwa = "Laptop";
+        string nazwa;
         //Double Nadaje sie do liczb po przecinku
-        double cena = 3500;
-        string Kategoria = "Elektronika";
+        double cena;
+        string Kategoria;
+        public Produkt(string nazwaProduktu, double cenaProduktu, string kategoriaProduktu)
+        {
+            nazwa = nazwaProduktu;
+            cena = cenaProduktu;
+            Kategoria = kategoriaProduktu;
+        }
     }
 }
