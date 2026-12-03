@@ -4,7 +4,9 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Console.WriteLine("Produkty");
+            List<Produkt> produkty = new List<Produkt>();
+            produkty.Add();
         }
     }
 }
