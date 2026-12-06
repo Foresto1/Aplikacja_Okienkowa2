@@ -1,12 +1,16 @@
-﻿using System.Windows;
+﻿using System.Collections.ObjectModel;
+using System.Windows;
 
 namespace Okienkowe_Druga_Próba
 {
     public partial class MainWindow : Window
     {
+        public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
+
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = this;
         }
 
         private void Oblicz(object sender, RoutedEventArgs e)
@@ -28,5 +32,3 @@ namespace Okienkowe_Druga_Próba
         }
     }
 }
-
-
