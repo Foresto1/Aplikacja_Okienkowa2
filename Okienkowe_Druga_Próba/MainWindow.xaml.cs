@@ -1,24 +1,30 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace Okienkowe_Druga_Próba
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void Oblicz(object sender, RoutedEventArgs e)
+        {
+            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0)
+            {
+                WynikTextBlock.Text = "Niepoprawna wartość ceny.";
+                return;
+            }
+
+            if (!int.TryParse(IloscTextBox.Text, out int ilosc) || ilosc < 0)
+            {
+                WynikTextBlock.Text = "Niepoprawna wartość ilości.";
+                return;
+            }
+
+            double wartosc = cena * ilosc;
+            WynikTextBlock.Text = $"Wartość: {wartosc:F2} zł";
         }
     }
 }
