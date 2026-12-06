@@ -8,7 +8,12 @@
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <TextBlock Grid.Column="0" Text="Cena" Margin="0,0,10,0" VerticalAlignment="Center" />
-        <TextBox x:Name="CenaTextBox" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Cena" Margin="0,0,10,0" VerticalAlignment="Center" />
+        <TextBox x:Name="CenaTextBox" Grid.Row="0" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
+        <Button x:Name="DodajProduktButton" Grid.Row="1" Grid.Column="1" Content="Dodaj produkt" />
     </Grid>
 </Window>
