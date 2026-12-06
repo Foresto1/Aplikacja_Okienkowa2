@@ -13,6 +13,7 @@
 
         public int Ilosc { get; set; }
         public string Kategoria { get; set; } = "";
+        public double WartoscMagazynu { get { return Cena * Ilosc; } }
 
         public override string ToString()
         {

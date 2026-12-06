@@ -1,11 +1,12 @@
 ﻿<Window x:Class="Okienkowe_Druga_Próba.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Formularz zamówienia" Height="560" Width="500"
+        Title="Formularz zamówienia" Height="560" Width="850"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
@@ -49,8 +50,24 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <Button x:Name="UsunProduktButton" Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Content="Usuń produkt"  />
+        <Button x:Name="UsunProduktButton" Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Content="Usuń produkt" />
+
+        <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="10" Margin="20,0,0,0"
+                    DataContext="{Binding SelectedItem, ElementName=ListaProduktow}">
+            <TextBlock Text="{Binding Nazwa}" FontSize="18" />
+            <TextBlock>
+                <Run Text="Na stanie " />
+                <Run Text="{Binding Ilosc}" />
+                <Run Text=" szt." />
+            </TextBlock>
+            <TextBlock>
+                <Run Text="Cena: " />
+                <Run Text="{Binding Cena, StringFormat={}{0:F2} zł}" />
+            </TextBlock>
+            <TextBlock>
+                <Run Text="Wartość magazynu: " />
+                <Run Text="{Binding WartoscMagazynu, StringFormat={}{0:F2} zł}" />
+            </TextBlock>
+        </StackPanel>
     </Grid>
 </Window>
-
-
